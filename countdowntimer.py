@@ -1,11 +1,21 @@
 import time
 t =int (input ("entrez une duree en secondes : "))
 def countdown (t) :
+ total = t
+ longueur = 20
  while t > 0 :
    mins, secs = divmod (t, 60)
-   print ('{:02d}:{:02d}'.format(mins, secs), end='\r')
+   progression = (total - t ) / total*100
+   rempli = int (progression / 100*longueur)
+   vide = longueur - rempli
+   barre = "█" * rempli + "░" * vide
+   print (f"{mins:02d}:{secs:02d} {barre} {progression : .2f}%" , end ="\r", flush = True )
    time.sleep (1)
    t -= 1
- print ("00:00")
- print ("fire in the hole!!")
+ print ("-------------------------------------------------------")
+ print ("                                                       ")
+ print ("00:00", "█" * longueur , "100.00%")
+ print ("fire in the hole!!" , "\a")
+ print ("                                                       ")
+ print ("-------------------------------------------------------")
 countdown (t)
