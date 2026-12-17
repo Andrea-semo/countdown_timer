@@ -1,6 +1,9 @@
 import time
 import winsound
-t =int (input ("entrez une duree en secondes : "))
+t = int (input ("entrez un temps en secondes :"))
+if t < 0 :
+    print ("le temps doit être positif")
+    exit ()
 def countdown (t) :
  total = t
  longueur = 20
