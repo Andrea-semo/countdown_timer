@@ -1,4 +1,5 @@
 import time
+import winsound
 t =int (input ("entrez une duree en secondes : "))
 def countdown (t) :
  total = t
@@ -9,13 +10,14 @@ def countdown (t) :
    rempli = int (progression / 100*longueur)
    vide = longueur - rempli
    barre = "█" * rempli + "░" * vide
-   print (f"{mins:02d}:{secs:02d} {barre} {progression : .2f}%" , end ="\r", flush = True )
+   print (f"{mins:02d}:{secs:02d} {barre} {progression : .2f}%" , end ="\r" )
    time.sleep (1)
    t -= 1
  print ("-------------------------------------------------------")
  print ("                                                       ")
  print ("00:00", "█" * longueur , "100.00%")
- print ("fire in the hole!!" , "\a")
+ print ("fire in the hole!!")
+ winsound.Beep (800,60000)
  print ("                                                       ")
  print ("-------------------------------------------------------")
-countdown (t)
+countdown (t) 
